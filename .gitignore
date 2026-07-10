@@ -22,10 +22,10 @@ conda/
 .idea/
 
 # 模型权重文件（太大，.pt 文件几十MB到几百MB）
-models/*.pt
-models/*.pth
-models/*.onnx
-models/*.engine
+*.pt
+*.pth
+*.onnx
+*.engine
 
 # 检测结果输出（图片视频太大）
 outputs/
