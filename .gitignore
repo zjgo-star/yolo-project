@@ -1,0 +1,50 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# 虚拟环境（不上传，太大了）
+venv/
+env/
+.venv/
+
+# Conda 环境
+conda/
+
+# IDE 配置
+.vscode/
+.idea/
+
+# 模型权重文件（太大，.pt 文件几十MB到几百MB）
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.engine
+
+# 检测结果输出（图片视频太大）
+outputs/
+
+# Ultralytics 训练日志和结果（自动生成的文件很大）
+runs/
+
+# 自定义数据集（图片太多太大，代码中用示例说明即可）
+data/custom/images/
+data/custom/labels/
+
+# 示例图片和视频（测试用的可以从网上下载）
+data/samples/images/*
+data/samples/videos/*
+# 但保留目录结构
+!data/samples/images/.gitkeep
+!data/samples/videos/.gitkeep
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
