@@ -59,8 +59,13 @@ def main():
     ensure_dir(output_path.parent)
 
     # ---- 创建输出视频 ----
-    fourcc = cv2.VideoWriter_fourcc(*'mp4v')   # MP4 编码
+    # 优先用 H.264（avc1）编码，兼容性最好；不支持则回退 mp4v
+    fourcc = cv2.VideoWriter_fourcc(*'avc1')
     out = cv2.VideoWriter(str(output_path), fourcc, fps, (width, height))
+    if not out.isOpened():
+        # 如果 avc1 不可用，回退到 mp4v
+        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        out = cv2.VideoWriter(str(output_path), fourcc, fps, (width, height))
 
     # ---- 逐帧检测 ----
     frame_count = 0
