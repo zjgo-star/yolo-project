@@ -1,0 +1,16 @@
+# YOLOv8 水果检测数据集
+path: .
+train: data/custom/images/train
+val: data/custom/images/val
+
+nc: 9
+names:
+  0: apple
+  1: banana
+  2: cherry
+  3: chickoo
+  4: grapes
+  5: kiwi
+  6: mango
+  7: orange
+  8: strawberry
