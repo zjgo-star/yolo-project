@@ -33,9 +33,12 @@ outputs/
 # Ultralytics 训练日志和结果（自动生成的文件很大）
 runs/
 
-# 自定义数据集（图片太多太大，代码中用示例说明即可）
+# 自定义数据集（220MB 太大，不上传；由 prepare_data.py 生成）
 data/custom/images/
 data/custom/labels/
+
+# 原始下载数据（不上传）
+data/raw dataset/
 
 # 示例图片和视频（测试用的可以从网上下载）
 data/samples/images/*
@@ -43,6 +46,9 @@ data/samples/videos/*
 # 但保留目录结构
 !data/samples/images/.gitkeep
 !data/samples/videos/.gitkeep
+
+# 一次性构建脚本（工具文件，不上传）
+scripts/_build_*.py
 
 # 系统文件
 .DS_Store
