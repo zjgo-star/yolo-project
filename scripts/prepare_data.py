@@ -1,6 +1,13 @@
 """
 数据准备脚本：将分类数据集转为 YOLO 检测格式
 ------------------------------------------------
+数据集来源: https://www.kaggle.com/datasets/shreyapmaher/fruits-dataset-images
+
+使用前:
+  1. 下载数据集并解压
+  2. 确保目录结构为: data/raw dataset/archive/images/<9个水果文件夹>
+  3. 运行本脚本
+
 输入: data/raw dataset/archive/images/ 下 9 个文件夹（每个文件夹一类水果）
 输出:
   data/custom/images/train/   训练图片

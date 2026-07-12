@@ -44,7 +44,9 @@ python scripts/detect_image.py --image data/samples/images/bus.jpg
 python scripts/detect_video.py --video your_video.mp4
 
 # 6. 准备数据 + 训练
-python scripts/prepare_data.py          # 需要先下载数据集到 data/raw dataset/
+# 首先从这里下载数据集：https://www.kaggle.com/datasets/shreyapmaher/fruits-dataset-images
+# 解压到 data/raw dataset/archive/images/（确保有 9 个水果文件夹）
+python scripts/prepare_data.py          # 自动生成标注、划分训练/验证集
 python scripts/train_custom.py          # 训练 9 类水果检测器
 ```
 
