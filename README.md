@@ -5,7 +5,7 @@
 
 ## 📖 这是什么？
 
-从完全不懂 YOLO 原理开始，一步步：搭建环境 → 理解概念 → 跑预训练推理 → 视频检测 → 训练 9 类水果检测器 → 体验过拟合。
+从完全不懂 YOLO 原理开始，一步步：搭建环境 → 理解概念 → 跑预训练推理 → 视频检测 → 训练 9 类水果检测器 → 体验过拟合 → **进阶：真实检测项目（手动标注 + 精确框 + 真假对比）**。
 
 ## ✅ 学习成果
 
@@ -16,6 +16,16 @@
 - [x] 训练 9 类水果检测器（mAP@50 = 0.961）
 - [x] 体验过拟合（10 张图训 100 轮 vs 287 张图训 50 轮）
 - [x] 掌握 Git/GitHub 基本工作流（10 次提交 + 分支合并）
+
+### Phase 6: 真实检测项目（进阶）
+- [x] 找真实场景水果图片（Fruits-360 multi 分支，544 张筛出 211 张）
+- [x] 用 makesense.ai 手动标注 205 张图（4 类：apple/cherry/tomato/strawberry，1727 个框）
+- [x] 理解 YOLO 标注格式（归一化坐标 cx cy w h）
+- [x] 掌握 train/val/test 三分法数据划分
+- [x] 训练真正的目标检测器（mAP@50=0.65，mAP@50-95=0.40）
+- [x] 深入理解 mAP、Precision/Recall、混淆矩阵
+- [x] 真假检测器对比实验（v1.0 整图框 vs Phase 6 精确框）
+- [x] 领悟：数据质量 > 算法复杂度（Garbage in, garbage out）
 
 ## 🛠️ 环境
 
@@ -58,17 +68,22 @@ python scripts/train_custom.py          # 训练 9 类水果检测器
 │   ├── 02_image_detection.ipynb    # 图片检测实验
 │   ├── 03_video_detection.ipynb    # 视频检测实验
 │   └── 04_custom_training.ipynb    # 自定义训练 + 过拟合实验
+│   └── 05_real_detection.ipynb    # 真实检测 — 手动标注 + 真假对比
 ├── scripts/                        # Python 脚本（命令行工具）
 │   ├── detect_image.py             # 图片检测
 │   ├── detect_video.py             # 视频检测
 │   ├── train_custom.py             # 自定义训练
-│   ├── prepare_data.py             # 数据准备
+│   ├── prepare_data.py             # 数据准备（v1.0）
+│   ├── prepare_real_data.py        # 数据准备（Phase 6）
+│   ├── compare_models.py           # 真假检测器对比
 │   └── utils.py                    # 共用工具
 ├── data/
 │   ├── samples/                    # 测试图片/视频
-│   ├── custom/                     # 训练数据（由 prepare_data.py 生成）
+│   ├── custom/                     # v1.0 训练数据
+│   ├── real/                       # Phase 6 训练数据（手动标注）
 │   └── raw dataset/                # 原始下载数据
-├── dataset.yaml                    # 数据集配置
+├── dataset.yaml                    # v1.0 数据集配置
+├── dataset_real.yaml               # Phase 6 数据集配置
 └── requirements.txt                # Python 依赖
 ```
 
@@ -84,6 +99,7 @@ python scripts/train_custom.py          # 训练 9 类水果检测器
 | **3c** | Git 分支合并 — feature → master | `git merge` |
 | **4** | 自定义训练 — 9 类水果检测器 | commit: 数据集 + 训练 |
 | **5** | 总结整理 + 打 Tag v1.0 | `git tag` |
+| **6** | 真实检测 — makesense.ai 标注 + 真检测器训练 + 真假对比 | commit: Phase 6 |
 
 ## 🔑 关键收获
 
@@ -93,6 +109,13 @@ python scripts/train_custom.py          # 训练 9 类水果检测器
 4. **过拟合：** 10 张图训 100 轮 = 背答案，mAP 从 0.96 暴跌到 < 0.3
 5. **分类数据集 ≠ 检测数据集：** 前者每张图一个框，后者一张图多个物体多个框
 6. **Git 不是自动存档：** 每次修改都要 `add + commit`，分支 = 平行时空
+
+### Phase 6 新增收获
+7. **手动标注全流程：** makesense.ai → 画框 → 导出 YOLO 格式 → train/val/test 划分
+8. **YOLO 标注格式：** `class_id cx cy w h`，全部归一化到 0~1
+9. **mAP 深层理解：** IoU → Precision/Recall → PR 曲线 → AP → mAP，从底层到顶层
+10. **数据质量 > 一切：** 数据决定了模型上限——粗糙标注 → 低 mAP，精细标注 → 高 mAP
+11. **真假对比实验：** 同一个 YOLOv8n，不同训练数据 = 天壤之别
 
 ## 📚 参考资源
 

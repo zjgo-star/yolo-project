@@ -37,6 +37,12 @@ runs/
 data/custom/images/
 data/custom/labels/
 
+# 真实检测数据（不上传，图片和标注太大）
+data/real/images/
+data/real/labels/
+data/real/to_annotate/
+data/real/from_makesense/
+
 # 原始下载数据（不上传）
 data/raw dataset/
 

@@ -1,0 +1,16 @@
+# YOLOv8 真实水果检测数据集
+# 手动标注: makesense.ai
+# 图片来源: Fruits-360 多水果测试集
+# 类别数: 4
+
+path: .
+train: data/real/images/train
+val: data/real/images/val
+test: data/real/images/test
+
+nc: 4
+names:
+  0: apple
+  1: cherry
+  2: tomato
+  3: strawberry
