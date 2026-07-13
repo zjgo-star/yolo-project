@@ -3,6 +3,11 @@
 ---------------------
 将 makesense.ai 导出的 YOLO 标注，自动划分为训练集/验证集/测试集。
 
+数据来源:
+    Fruits-360 数据集：https://www.kaggle.com/datasets/moltean/fruits
+    使用其 fruits-360_multi/ 分支（544 张真实场景多水果图片）
+    从中筛选出包含 apple/cherry/tomato/strawberry 的 211 张用于手动标注
+
 用法:
     python scripts/prepare_real_data.py
 
